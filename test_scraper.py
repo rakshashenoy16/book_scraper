@@ -1,3 +1,4 @@
+#ontains unit tests for validating the book scraper functionality using mocked HTTP responses.
 import unittest
 import os
 import csv
@@ -25,7 +26,7 @@ class TestBookScraper(unittest.TestCase):
 
     @patch("scraper.requests.get")
     def test_csv_file_download(self, mock_get):
-        """Test Case 1: Verify CSV File Download"""
+        #Test Case 1: Verify CSV File Download
 
         mock_response = MagicMock()
         mock_response.status_code = 200
@@ -36,17 +37,17 @@ class TestBookScraper(unittest.TestCase):
         self.assertTrue(os.path.exists(CSV_FILE))
 
     def test_csv_file_extraction(self):
-        """Test Case 2: Verify CSV File Extraction"""
+        #Test Case 2: Verify CSV File Extraction
         with open(CSV_FILE, "r", encoding="utf-8") as file:
             rows = list(csv.reader(file))
             self.assertGreater(len(rows), 1)
 
     def test_file_type_and_format(self):
-        """Test Case 3: Validate File Type and Format"""
+        #Test Case 3: Validate File Type and Format
         self.assertTrue(CSV_FILE.endswith(".csv"))
 
     def test_data_structure(self):
-        """Test Case 4: Validate Data Structure"""
+        #Test Case 4: Validate Data Structure
         with open(CSV_FILE, "r", encoding="utf-8") as file:
             reader = csv.reader(file)
             header = next(reader)
@@ -56,7 +57,7 @@ class TestBookScraper(unittest.TestCase):
             )
 
     def test_handle_missing_data(self):
-        """Test Case 5: Handle Missing or Invalid Data"""
+        #Test Case 5: Handle Missing or Invalid Data
         with open(CSV_FILE, "r", encoding="utf-8") as file:
             reader = csv.DictReader(file)
             for row in reader:
