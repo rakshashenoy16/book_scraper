@@ -1,3 +1,4 @@
+#Scrapes book data from Books to Scrape website, handles pagination, cleans extracted data, and saves it into a CSV file.
 import requests
 from bs4 import BeautifulSoup
 import csv
@@ -15,10 +16,9 @@ logging.basicConfig(
 )
 
 def get_rating(rating_class):
-    """
-    Convert rating class to numeric value
-    Example: ['star-rating', 'Three'] -> 3
-    """
+
+    #Convert rating class to numeric value Example: ['star-rating', 'Three'] -> 3
+    
     ratings = {
         "One": 1,
         "Two": 2,
@@ -33,10 +33,10 @@ def get_rating(rating_class):
 
 
 def scrape_books():
-    """
-    Scrapes all books from Books to Scrape website
-    Handles pagination and saves data to CSV
-    """
+  
+    #Scrapes all books from Books to Scrape website
+    #Handles pagination and saves data to CSV
+   
     books = []
     url = BASE_URL
 
@@ -98,9 +98,10 @@ def scrape_books():
 
 
 def save_to_csv(data):
-    """
-    Saves scraped data into CSV file
-    """
+  
+  
+    #Saves scraped data into CSV file
+    
     with open(CSV_FILE, "w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
         writer.writerow(["Title", "Price", "Rating", "Availability", "URL"])

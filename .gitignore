@@ -5,7 +5,13 @@ scraper.log
 # Python cache
 __pycache__/
 *.pyc
+*.pyo
 
 # Virtual environment
 venv/
 .env
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
